@@ -1,0 +1,26 @@
+{
+  "name": "everything-frontend-design",
+  "owner": {
+    "name": "FefeRP",
+    "url": "https://github.com/FefeRP"
+  },
+  "metadata": {
+    "description": "EFD - Everything Frontend Design. Marketplace of Claude Code skills for frontend and websites: cinematic scroll, AI imagery and image assets, transparent layers, reveals, depth, 3D when it is needed, reusable interactive components and rules learned on real projects. Organised by techniques that combine, not by styles.",
+    "version": "1.5.0"
+  },
+  "plugins": [
+    {
+      "name": "everything-frontend-design",
+      "source": "./plugins/everything-frontend-design",
+      "description": "EFD - Everything Frontend Design: Claude Code skills for building websites: cinematic scroll with video frames, AI image assets (isolated objects with alpha, brand icon sets, textures, backgrounds, product), transparent layers and alpha video, reveals and scene transitions, depth layers with real shadows, 3D glTF only when it is needed, a map that zooms to the building, reusable components (flip card, orbital carousel, 3D reviews), a searchable catalogue of UI components to adapt (never paste as-is) and rules learned on real sites. Master skill: EFD (/efd). Works alongside your design skills instead of repeating them. Skills written in Spanish.",
+      "version": "1.5.0",
+      "author": {
+        "name": "FefeRP",
+        "url": "https://github.com/FefeRP"
+      },
+      "license": "MIT",
+      "category": "design",
+      "homepage": "https://github.com/FefeRP/everything-frontend-design"
+    }
+  ]
+}
