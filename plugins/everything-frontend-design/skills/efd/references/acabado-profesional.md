@@ -5,6 +5,10 @@ diseño: datos que se pueden comprobar, textos con voz propia, estados que nadie
 que el navegador enseña (icono, título, vista al compartir). Esta lista va **en el paso 7** (después de que la página
 funcione) y cada punto se marca con su prueba en el `BRIEF.md`.
 
+**Antes de marcar un solo punto, carga con la herramienta `Skill` las que estén en la lista de skills de la sesión:**
+`cro`, `better-writing`, `better-typography` y `taste-skill:taste-copywriting`. Leer esta lista no las sustituye: cada una
+trae su propio método y sus comprobaciones. Si falta alguna, dilo en la entrega.
+
 Quién lo revisa:
 - **Credibilidad y conversión**: la skill `cro`, si está instalada. Audita la propuesta de valor, la prueba social, las
   objeciones, las garantías y los formularios.

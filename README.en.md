@@ -1,6 +1,6 @@
 # EFD - Everything Frontend Design
 
-**v1.6.0** · Claude Code skills marketplace · [Leer en castellano](README.md)
+**v1.6.1** · Claude Code skills marketplace · [Leer en castellano](README.md)
 
 EFD is a set of Claude Code skills for building websites and interfaces with a character of their own, not templates.
 It gathers what was learned on real websites into one plugin, organised **by technique**:

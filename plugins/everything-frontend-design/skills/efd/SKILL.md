@@ -2,7 +2,7 @@
 name: efd
 description: "Maestra: dirige una web ENTERA de principio a fin (brief, dirección de estilo, módulos, construcción, revisión por rondas) y reparte el trabajo entre las demás skills. Úsala con «EFD» (EFD - Everything Frontend Design), /efd, «NEW ERA» o «WEB PREMIUM» (nombres anteriores, siguen valiendo), «hazme la web de…», «rediseña esta web», «mejora esta web», «build a website / landing page», «redesign my site». NO para una sola técnica o efecto suelto: carga directamente la skill de esa técnica."
 license: MIT
-version: 1.6.0
+version: 1.6.1
 ---
 
 # EFD (Everything Frontend Design): de un pedido a una web con carácter propio
@@ -298,7 +298,8 @@ montan dentro de sus componentes (todos devuelven `destruir()` para el desmontaj
 8. **Crítica con la skill de diseño** cargada con `Skill` (p. ej. `impeccable`: `critique`, `audit`, `polish`).
    **Acabado profesional**: la lista de [references/acabado-profesional.md](references/acabado-profesional.md)
    (credibilidad sin nada inventado, textos con voz, estados, pie y 404, lo legal en España, favicon y vista al compartir,
-   consistencia), con `cro` y `better-writing` si están instaladas. Es lo que separa una web bonita de la de una empresa
+   consistencia). **Antes de pasarla, carga con `Skill` `cro`, `better-writing`, `better-typography` y
+   `taste-skill:taste-copywriting`** (las que salgan en la lista de la sesión; leer la lista no las sustituye). Es lo que separa una web bonita de la de una empresa
    seria: no se entrega con un punto sin marcar ni sin su motivo.
 9. **Revisor independiente**: lanza un subagente que no haya construido la web (si está instalado, el agente
    `impeccable-finish-reviewer`, y `impeccable-motion-reviewer` para el movimiento; si no, un subagente con las capturas, una

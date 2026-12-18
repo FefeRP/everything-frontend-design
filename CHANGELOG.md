@@ -4,6 +4,12 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 
 ## [Sin publicar]
 
+## [1.6.1] - 2026-12-18
+### Cambiado
+- La lista de acabado profesional y el paso 7 de la maestra piden ahora **cargar con `Skill`** `cro`, `better-writing`,
+  `better-typography` y `taste-skill:taste-copywriting` antes de marcar la lista. En una sesión de prueba la maestra leía la
+  lista pero no cargaba esas skills.
+
 ## [1.6.0] - 2026-12-18
 Para que una web no solo quede bonita, sino que parezca de una empresa seria y consolidada. Todas las skills pasan a
 `1.6.0`.
