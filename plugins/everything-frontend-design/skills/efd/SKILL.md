@@ -2,7 +2,7 @@
 name: efd
 description: "Maestra: dirige una web ENTERA de principio a fin (brief, dirección de estilo, módulos, construcción, revisión por rondas) y reparte el trabajo entre las demás skills. Úsala con «EFD» (EFD - Everything Frontend Design), /efd, «NEW ERA» o «WEB PREMIUM» (nombres anteriores, siguen valiendo), «hazme la web de…», «rediseña esta web», «mejora esta web», «build a website / landing page», «redesign my site». NO para una sola técnica o efecto suelto: carga directamente la skill de esa técnica."
 license: MIT
-version: 1.5.0
+version: 1.6.0
 ---
 
 # EFD (Everything Frontend Design): de un pedido a una web con carácter propio
@@ -88,12 +88,13 @@ y se dice en la entrega.
 | Fase | Se cargan con `Skill` | Qué sale de ahí |
 |---|---|---|
 | **Dirección** (paso 2) | `frontend-design:frontend-design` (dirección estética) · `taste-skill:design-taste-frontend` (criterio anti-genérico: un sistema, una sección por pantalla, fotos y UI reales, y su puerta de revisión) · `impeccable:impeccable` (`shape`, y `init`/`document` para `DESIGN.md`) · `ui-ux-pro-max:ui-ux-pro-max` (paletas y pares de fuentes por sector) · y, si la marca no tiene nombre o voz, `founder-skill:founder-brand` | Dirección elegida, tipografía, paleta y tokens en `DESIGN.md` |
+| **Textos** (pasos 2 y 6) | `taste-skill:taste-copywriting` (textos de la página en lenguaje llano, sin eslóganes) · `better-writing` (textos de interfaz: un vocabulario, botones, errores, estados vacíos, confirmaciones) · `better-typography` (escala, interlineado y medida por función, cifras tabulares) | Textos con voz de la marca y una escala tipográfica medida |
 | **Componentes** (pasos 4 y 6) | `componentes-interactivos` · `emil-design-eng` (detalle de cada pieza) · y `biblioteca-componentes` si el módulo Biblioteca está activo | Recursos de la librería copiados tal cual (ajustados solo si hace falta); iconos y marca, del proyecto |
 | **Movimiento** (pasos 4 y 6) | `revelados-y-transiciones` (y `rastro-cursor` si toca) · `parallax-capas` si hay fondo por capas · `gsap-skills:gsap-scrolltrigger` y `gsap-skills:gsap-timeline` (líneas de tiempo a medida) · `animate`, `choreograph` (varios elementos a la vez), `gestures` y `apple-design` (microinteracciones, gestos, muelles) · y las skills de los módulos activos | Escenas, transiciones y estados con intención |
 | **Activos** (paso 5) | `pedir-assets-ia` y, si están instaladas, `creative-architect:direccion-de-arte` (criterio de estilo y prompts de imagen que no parecen IA) | Lista de activos con medio, prompt y coste |
 | **Módulos** (paso 4) | Las de cada módulo activo, según su fichero en [references/modulos/](references/modulos/README.md) | Técnicas, activos y comprobaciones propias del módulo |
 | **Código** (pasos 1, 4, 6 y 7) | `find-docs` (API de cada librería en la versión del `package.json`) · `modern-web-guidance:modern-web-guidance` (plataforma: Core Web Vitals, imágenes, fuentes, accesibilidad, View Transitions, CSS moderno, formularios, PWA) | Código que funciona con la versión instalada y decisiones de plataforma con su guía, apuntadas en `BRIEF.md` |
-| **Revisión** (paso 7) | `impeccable:impeccable` (`critique`, `audit`, `polish`) · la puerta de revisión de `taste-skill:design-taste-frontend` · `animation-performance` · `mobile-native` · `break-ui` · el agente revisor `impeccable-finish-reviewer` (y `impeccable-motion-reviewer` si hay movimiento) | Lista ordenada de arreglos, aplicada por rondas |
+| **Revisión** (paso 7) | `impeccable:impeccable` (`critique`, `audit`, `polish`) · la puerta de revisión de `taste-skill:design-taste-frontend` · `cro` (credibilidad y conversión: propuesta de valor, prueba social, objeciones, formularios) con la lista de [references/acabado-profesional.md](references/acabado-profesional.md) · `animation-performance` · `mobile-native` · `break-ui` · el agente revisor `impeccable-finish-reviewer` (y `impeccable-motion-reviewer` si hay movimiento) | Lista ordenada de arreglos, aplicada por rondas |
 
 Las skills que su autor dejó solo para el usuario (`disable-model-invocation`, p. ej. `learn-taste` o las variantes de
 `taste-skill-classics`) no se cargan con `Skill`. Cada corrección del cliente o del revisor pasa igualmente a regla de
@@ -295,6 +296,10 @@ montan dentro de sus componentes (todos devuelven `destruir()` para el desmontaj
 7. **Prueba del genérico** de [references/direcciones-de-estilo.md](references/direcciones-de-estilo.md) (§5), respondida
    por escrito con las capturas delante y al lado del tablero de referencias del paso 2.
 8. **Crítica con la skill de diseño** cargada con `Skill` (p. ej. `impeccable`: `critique`, `audit`, `polish`).
+   **Acabado profesional**: la lista de [references/acabado-profesional.md](references/acabado-profesional.md)
+   (credibilidad sin nada inventado, textos con voz, estados, pie y 404, lo legal en España, favicon y vista al compartir,
+   consistencia), con `cro` y `better-writing` si están instaladas. Es lo que separa una web bonita de la de una empresa
+   seria: no se entrega con un punto sin marcar ni sin su motivo.
 9. **Revisor independiente**: lanza un subagente que no haya construido la web (si está instalado, el agente
    `impeccable-finish-reviewer`, y `impeccable-motion-reviewer` para el movimiento; si no, un subagente con las capturas, una
    grabación del scroll, el brief y la prueba del genérico). Pídele la lista ordenada de arreglos de más a menos impacto,

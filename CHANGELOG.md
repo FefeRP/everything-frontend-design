@@ -4,6 +4,29 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 
 ## [Sin publicar]
 
+## [1.6.0] - 2026-12-18
+Para que una web no solo quede bonita, sino que parezca de una empresa seria y consolidada. Todas las skills pasan a
+`1.6.0`.
+
+### Añadido
+- `efd/references/acabado-profesional.md`: lista de acabado del paso 7, punto por punto:
+  - credibilidad sin nada inventado;
+  - textos con voz de la marca;
+  - estados de botones, formularios y listas;
+  - pie y página 404;
+  - páginas legales en España (aviso legal, privacidad, cookies);
+  - favicon, metadatos y vista al compartir;
+  - coherencia de tokens y componentes.
+- La maestra tiene una fase **Textos** (pasos 2 y 6) con `taste-copywriting`, `better-writing` y `better-typography`,
+  y la revisión suma `cro` (credibilidad y conversión).
+
+### Cambiado
+- `reparto-skills-diseno.md` separa los textos de la página, los textos de interfaz y la credibilidad, y añade
+  `better-typography` como apoyo en tipografía.
+- La checklist final de `base-tecnica.md` incluye el acabado profesional.
+- Los README recomiendan `better-writing` y `better-typography` (jakubkrehel/skills) y `cro`
+  (coreyhaines31/marketingskills).
+
 ## [1.5.0] - 2026-12-11
 Nuevo nombre: **EFD - Everything Frontend Design**. Es el mismo contenido de la 1.4.0 con otro nombre, y se publica en
 un repositorio propio, `FefeRP/everything-frontend-design`. Todas las skills pasan a `1.5.0`.

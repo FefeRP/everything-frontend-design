@@ -82,4 +82,5 @@ Solo si no hay skill de SEO instalada (ver reparto-skills-diseno.md); si está `
 - [ ] Si el hero es un canvas, hay un `<img>` debajo para el LCP.
 - [ ] Código al día: cada API de librería consultada con `find-docs` en la versión del `package.json` y cada decisión de plataforma (imagen principal, fuentes, transiciones, diálogos, formularios) con su guía de `modern-web-guidance`, apuntadas en `BRIEF.md` ([codigo-y-plataforma.md](codigo-y-plataforma.md)).
 - [ ] Créditos y licencias de todos los activos en el pie o en CREDITOS.md.
+- [ ] Acabado profesional ([acabado-profesional.md](acabado-profesional.md)) marcado punto por punto: nada inventado, estados, pie, 404, lo legal, favicon y vista al compartir.
 - [ ] Revisión visual externa (Gemini) leída y sus fallos corregidos o descartados con motivo.

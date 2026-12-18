@@ -1,6 +1,6 @@
 # EFD - Everything Frontend Design
 
-**v1.5.0** · Claude Code skills marketplace · [Leer en castellano](README.md)
+**v1.6.0** · Claude Code skills marketplace · [Leer en castellano](README.md)
 
 EFD is a set of Claude Code skills for building websites and interfaces with a character of their own, not templates.
 It gathers what was learned on real websites into one plugin, organised **by technique**:
@@ -116,6 +116,10 @@ installed:
 - **Visual direction:** `frontend-design`, [`taste-skill`](https://github.com/Leonxlnx/taste-skill) and `impeccable`.
 - **Palettes, fonts and UX guidance:** `ui-ux-pro-max`.
 - **Detail and interaction:** `emil-design-eng`, `animate` and `apple-design`.
+- **Copy, typography and credibility** (so it looks like an established company): `taste-copywriting` (from
+  `taste-skill`), `better-writing` and `better-typography` from [jakubkrehel/skills](https://github.com/jakubkrehel/skills)
+  and `cro` from [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills). They go with the
+  master skill's finishing checklist (footer, 404, Spanish legal pages, favicon, share preview).
 - **Library APIs and the web platform:** [`find-docs`](https://github.com/upstash/context7) and
   [Modern Web Guidance](https://github.com/GoogleChrome/modern-web-guidance).
 

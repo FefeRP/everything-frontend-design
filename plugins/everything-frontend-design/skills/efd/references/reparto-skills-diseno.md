@@ -19,10 +19,12 @@ direccion.md valen siempre como suelo.
 | Nombre, voz y promesa de la marca (cuando no existen) | `founder-skill:founder-brand` | `ui-ux-pro-max:brand` | Nada: se usan en el brief y en `DESIGN.md` |
 | Criterio de estilo de las imágenes y prompts que no parecen IA | `pedir-assets-ia` (medio, coste, plantillas) | `creative-architect:direccion-de-arte` | El presupuesto y la revisión «¿se nota falso?» |
 | Sistema de diseño y tokens | `impeccable:impeccable` (`init`, `document`, `extract`: PRODUCT.md y DESIGN.md) | `ui-ux-pro-max:ui-ux-pro-max --design-system` (datos: estilos, paletas, pares de fuentes), `ui-ux-pro-max:design-system` (tokens en 3 capas con validador) | Solo los tokens de la plantilla (`--fondo`, `--texto`, `--acento`), que se rellenan con lo que decida el sistema |
-| Tipografía | `impeccable:impeccable` (`typeset`) | `ui-ux-pro-max` (pares), `apple-design` (tracking, tamaño óptico) | Titulares que suben por líneas y texto entre capas (el efecto, no la elección de la fuente) |
+| Tipografía | `impeccable:impeccable` (`typeset`) | `better-typography` (escala con nombres, interlineado por función, medida, carga de fuentes, cifras tabulares: los valores medibles mandan), `ui-ux-pro-max` (pares), `apple-design` (tracking, tamaño óptico) | Titulares que suben por líneas y texto entre capas (el efecto, no la elección de la fuente) |
 | Color | `impeccable:impeccable` (`colorize`) | `ui-ux-pro-max` (paletas por tipo de producto) | Una regla propia: el fondo de la sección = el fondo del vídeo o de la foto, para que el lienzo desaparezca |
 | Maquetación y jerarquía | `impeccable:impeccable` (`layout`, `shape`) | `frontend-design:frontend-design` | La maqueta de las escenas fijadas (sticky, `svh`, capas sobre el canvas) |
-| Textos de interfaz | `impeccable:impeccable` (`clarify`) | `ui-ux-pro-max:brand` (voz) | Nada: no se escriben reglas de copy aquí |
+| Textos de la página (hero, secciones, llamadas) | `taste-skill:taste-copywriting` | `ui-ux-pro-max:brand` (voz), `founder-skill:founder-brand` si no hay voz | La parte de textos de [acabado-profesional.md](acabado-profesional.md) (§2) |
+| Textos de interfaz (botones, errores, estados vacíos, confirmaciones) | `better-writing` | `impeccable:impeccable` (`clarify`) | Nada más: no se escriben reglas de copy aquí |
+| Credibilidad y conversión (propuesta de valor, prueba social, objeciones, garantías, formularios) | `cro` | `taste-skill:design-taste-frontend` (fotos y UI reales) | [acabado-profesional.md](acabado-profesional.md): nada inventado, pie, 404, lo legal en España, favicon y vista al compartir |
 | Microinteracciones (botón, menú, modal, aviso, hover) | `animate` | `emil-design-eng`, `apple-design` (muelles, gestos); `ecc:motion-patterns` solo si el proyecto usa motion/react | Nada: los componentes de este marketplace traen su movimiento, pero un botón o un modal se animan con `animate` |
 | Movimiento ligado al scroll | **Este marketplace** (`scroll-frames`, `parallax-capas`, `revelados-y-transiciones`, `mapa-zoom-ubicacion`) | `gsap-skills:gsap-scrolltrigger`, `gsap-timeline` y `gsap-plugins` para la API cuando se escribe una línea de tiempo a medida | Los motores, la plantilla con Lenis + ScrollTrigger en un solo bucle y la verificación por posiciones |
 | Assets de IA (imagen y vídeo), alfa, capas, sombras | **Este marketplace** (`pedir-assets-ia`, `recursos-imagen-ia`, `fotos-producto-ia`, `video-ia-para-scroll`, `capas-alfa`) | — | Todo: medio por elemento, presupuesto, prompts, revisión |
@@ -52,8 +54,10 @@ direccion.md valen siempre como suelo.
 4. **Construir**: antes de cada API de librería, `find-docs` en la versión del proyecto; antes de cada decisión de plataforma, `modern-web-guidance` (ver [codigo-y-plataforma.md](codigo-y-plataforma.md)). Plantilla y motores de aquí; componentes con `componentes-interactivos` y
    `emil-design-eng` (y `biblioteca-componentes` si el módulo Biblioteca está activo); líneas de tiempo a medida con
    `gsap-skills`; canvas y shaders con `webgl-animation-skills` si el módulo 3D y WebGL está activo.
-5. **Movimiento fino** en lo que no es scroll (botones, menús, estados): `animate`, `apple-design`.
-6. **Verificar** con `verificar-scroll.mjs` (aquí) y el código contra las consultas y guías apuntadas → **crítica y auditoría** (`impeccable`: `critique`, `audit`, `polish`;
+5. **Movimiento fino** en lo que no es scroll (botones, menús, estados): `animate`, `apple-design`. **Textos**:
+   `taste-skill:taste-copywriting` para la página, `better-writing` para la interfaz y `better-typography` para la escala.
+6. **Verificar** con `verificar-scroll.mjs` (aquí) y el código contra las consultas y guías apuntadas → **acabado
+   profesional** ([acabado-profesional.md](acabado-profesional.md), con `cro`) → **crítica y auditoría** (`impeccable`: `critique`, `audit`, `polish`;
    `animation-performance`, `mobile-native`, `break-ui`) → **revisor independiente** (agente `impeccable-finish-reviewer`
    y, si hay movimiento, `impeccable-motion-reviewer`) → corregir → otra ronda mientras haya mejoras claras y tiempo.
 
@@ -86,6 +90,8 @@ Se sigue igual con [direcciones-de-estilo.md](direcciones-de-estilo.md) (elegir 
 [direccion.md](direccion.md) y la checklist de [base-tecnica.md](base-tecnica.md), y se avisa en la entrega de que la
 dirección visual se ha hecho sin skills de diseño. Se pueden recomendar: `impeccable`, `frontend-design`, `ui-ux-pro-max`, las skills de
 animación (`animate`, `emil-design-eng`, `apple-design`, `mobile-native`), `gsap-skills` y `webgl-animation-skills`.
+Para el acabado de empresa seria: `taste-skill` (incluye `taste-copywriting`), `better-writing` y `better-typography`
+(de jakubkrehel/skills) y `cro` (de coreyhaines31/marketingskills).
 Para el código: `find-docs` y `modern-web-guidance` (cómo instalarlas en [codigo-y-plataforma.md](codigo-y-plataforma.md)).
 
 ## Lo que no se delega nunca
