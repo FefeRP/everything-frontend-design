@@ -4,6 +4,22 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 
 ## [Sin publicar]
 
+## [1.7.0] - 2026-12-18
+Más acabado de empresa seria: espaciado y superficies con valores medibles, y una guía de herramientas externas. Todas
+las skills pasan a `1.7.0`.
+
+### Añadido
+- La fase **Componentes** de la maestra carga `better-layout` (agrupar con espacio, el doble entre grupos que dentro,
+  bordes compartidos, una acción principal por vista) y `better-ui` (radios concéntricos, alineación óptica, sombras en
+  vez de bordes de adorno, contorno de fotos, trazo de icono). Las dos son de jakubkrehel/skills.
+- `efd/references/recursos-externos.md`: Ditther, Ultramock, Backgrounds Supply y Animos, con qué son, cuánto cuestan,
+  cuándo usarlos y qué los cubre ya aquí. El MCP de Ditther no se recomienda (ejecuta código remoto del servicio).
+
+### Cambiado
+- `acabado-profesional.md` manda cargar también `better-layout` y `better-ui`, y suma dos puntos de consistencia
+  (radios concéntricos y separación entre grupos).
+- `reparto-skills-diseno.md`: fila nueva de superficies e iconos y `better-layout` como apoyo en maquetación.
+
 ## [1.6.1] - 2026-12-18
 ### Cambiado
 - La lista de acabado profesional y el paso 7 de la maestra piden ahora **cargar con `Skill`** `cro`, `better-writing`,

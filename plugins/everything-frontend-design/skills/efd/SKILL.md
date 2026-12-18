@@ -2,7 +2,7 @@
 name: efd
 description: "Maestra: dirige una web ENTERA de principio a fin (brief, dirección de estilo, módulos, construcción, revisión por rondas) y reparte el trabajo entre las demás skills. Úsala con «EFD» (EFD - Everything Frontend Design), /efd, «NEW ERA» o «WEB PREMIUM» (nombres anteriores, siguen valiendo), «hazme la web de…», «rediseña esta web», «mejora esta web», «build a website / landing page», «redesign my site». NO para una sola técnica o efecto suelto: carga directamente la skill de esa técnica."
 license: MIT
-version: 1.6.1
+version: 1.7.0
 ---
 
 # EFD (Everything Frontend Design): de un pedido a una web con carácter propio
@@ -89,7 +89,7 @@ y se dice en la entrega.
 |---|---|---|
 | **Dirección** (paso 2) | `frontend-design:frontend-design` (dirección estética) · `taste-skill:design-taste-frontend` (criterio anti-genérico: un sistema, una sección por pantalla, fotos y UI reales, y su puerta de revisión) · `impeccable:impeccable` (`shape`, y `init`/`document` para `DESIGN.md`) · `ui-ux-pro-max:ui-ux-pro-max` (paletas y pares de fuentes por sector) · y, si la marca no tiene nombre o voz, `founder-skill:founder-brand` | Dirección elegida, tipografía, paleta y tokens en `DESIGN.md` |
 | **Textos** (pasos 2 y 6) | `taste-skill:taste-copywriting` (textos de la página en lenguaje llano, sin eslóganes) · `better-writing` (textos de interfaz: un vocabulario, botones, errores, estados vacíos, confirmaciones) · `better-typography` (escala, interlineado y medida por función, cifras tabulares) | Textos con voz de la marca y una escala tipográfica medida |
-| **Componentes** (pasos 4 y 6) | `componentes-interactivos` · `emil-design-eng` (detalle de cada pieza) · y `biblioteca-componentes` si el módulo Biblioteca está activo | Recursos de la librería copiados tal cual (ajustados solo si hace falta); iconos y marca, del proyecto |
+| **Componentes** (pasos 4 y 6) | `componentes-interactivos` · `emil-design-eng` (detalle de cada pieza) · `better-layout` (agrupar con espacio: entre grupos al menos el doble que dentro, bordes de alineación compartidos, una acción principal por vista, contenido a sangre y controles dentro de márgenes) · `better-ui` (radios concéntricos, alineación óptica, sombras para elevación y bordes para estructura, contorno de imágenes, trazo de icono según el peso del texto, hover solo con puntero) · y `biblioteca-componentes` si el módulo Biblioteca está activo | Recursos de la librería copiados tal cual (ajustados solo si hace falta); iconos y marca, del proyecto |
 | **Movimiento** (pasos 4 y 6) | `revelados-y-transiciones` (y `rastro-cursor` si toca) · `parallax-capas` si hay fondo por capas · `gsap-skills:gsap-scrolltrigger` y `gsap-skills:gsap-timeline` (líneas de tiempo a medida) · `animate`, `choreograph` (varios elementos a la vez), `gestures` y `apple-design` (microinteracciones, gestos, muelles) · y las skills de los módulos activos | Escenas, transiciones y estados con intención |
 | **Activos** (paso 5) | `pedir-assets-ia` y, si están instaladas, `creative-architect:direccion-de-arte` (criterio de estilo y prompts de imagen que no parecen IA) | Lista de activos con medio, prompt y coste |
 | **Módulos** (paso 4) | Las de cada módulo activo, según su fichero en [references/modulos/](references/modulos/README.md) | Técnicas, activos y comprobaciones propias del módulo |

@@ -6,7 +6,7 @@ que el navegador enseña (icono, título, vista al compartir). Esta lista va **e
 funcione) y cada punto se marca con su prueba en el `BRIEF.md`.
 
 **Antes de marcar un solo punto, carga con la herramienta `Skill` las que estén en la lista de skills de la sesión:**
-`cro`, `better-writing`, `better-typography` y `taste-skill:taste-copywriting`. Leer esta lista no las sustituye: cada una
+`cro`, `better-writing`, `better-typography`, `taste-skill:taste-copywriting`, `better-layout` y `better-ui`. Leer esta lista no las sustituye: cada una
 trae su propio método y sus comprobaciones. Si falta alguna, dilo en la entrega.
 
 Quién lo revisa:
@@ -17,6 +17,10 @@ Quién lo revisa:
 - **Textos de la página**: `taste-skill:taste-copywriting`.
 - **Tipografía medida**: `better-typography`. Escala, interlineado por función, medida de 60-75 caracteres y
   `tabular-nums` en cifras que cambian.
+- **Espaciado y estructura**: `better-layout`. Grupos separados por espacio (entre grupos, el doble que dentro), bordes de
+  alineación compartidos, una acción principal por vista y nada que se corte al traducir o estrechar.
+- **Superficies e iconos**: `better-ui`. Radio exterior = radio interior + relleno, alineación óptica, sombras en capas en
+  vez de bordes de adorno, contorno de 1 px en fotos, un trazo de icono acorde al texto y hover solo con puntero.
 
 Lo de abajo es el suelo: vale aunque no haya ninguna skill.
 
@@ -103,3 +107,5 @@ redactan como si fueran asesoría jurídica.
 - [ ] Componentes iguales se comportan igual en toda la web (todas las tarjetas de servicio enlazan igual, todos los enlaces del texto se ven igual).
 - [ ] Fotos con el mismo tratamiento (luz, color, encuadre); si mezclan stock e IA, que no se note el cambio.
 - [ ] Cifras con `font-variant-numeric: tabular-nums` en precios, tablas y contadores.
+- [ ] Superficies anidadas con radio concéntrico (exterior = interior + relleno) y sin bordes que solo fingen profundidad.
+- [ ] Separación entre grupos al menos el doble que dentro de cada grupo; una sola acción principal por vista.
