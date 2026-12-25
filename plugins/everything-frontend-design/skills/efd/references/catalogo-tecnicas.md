@@ -26,6 +26,7 @@ skill existe; "idea": fase siguiente, sin skill todavía).
 - ref22: bebida energética, tres latas en abanico (captura)
 - ref23: barbería, anillo de fotos alrededor del titular con «Ver en cuadrícula» (captura)
 - ref24: carta de hamburguesas, producto en escenario con foco, reflejo y título de contorno (captura)
+- ref25: tostador de café contado por capítulos, con índice y etiquetas sobre la imagen (vídeo de 7,6 s)
 
 Cada sección dice si es de la **base** (vale para cualquier web) o de qué **módulo** es (se usa si el módulo está activo
 en el brief; ver [modulos/README.md](modulos/README.md)).
@@ -44,6 +45,7 @@ gira libremente, lo configura o lo toca. Detalle en `pedir-assets-ia/references/
 | Textos que aparecen sincronizados con la escena | timeline con etiquetas, `autoAlpha`+`y`, normalizado 0..1 | ligero | scroll-frames, patrones (hecho) · ref1 |
 | HUD de datos ligado al progreso (contador, tiempo, °C, estado, barra) | el mismo `progress` que los frames → texto con `tabular-nums` y curva suave | ligero | scroll-frames, patrones "HUD de datos" (hecho) · ref1 (Day 0→90), ref3 (contador 98), ref11 (migas en el aire, horno) |
 | Scroll horizontal dentro de vertical | pin + `x: -(ancho-vw)` con scrub; `containerAnimation` para hijos | ligero | idea: scroll-horizontal |
+| Escena por capítulos: índice que marca dónde estás y deja saltar, con huecos sin texto entre capítulos | `capitulos.js`: enlaces `#capitulo` + `aria-current`, `scroll-margin-top` negativo para que el ancla caiga en su momento | ligero | scroll-frames, receta-capitulos (hecho) · ref25 |
 | Snap a capítulos | `snap:{snapTo:'labels'}` o CSS scroll-snap | ligero | idea |
 | Animaciones CSS ligadas al scroll sin JS | `animation-timeline: view()/scroll()` + `animation-range`, dentro de `@supports` | ligero (Chrome/Edge/Safari 26) | parallax-capas (patrones), revelados-y-transiciones (patrones.md) (hecho) |
 
@@ -53,6 +55,7 @@ gira libremente, lo configura o lo toca. Detalle en `pedir-assets-ia/references/
 | Producto que gira/se abre/se transforma al bajar | vídeo IA (imagen→vídeo) → frames WebP/AVIF → canvas | medio (4-8 MB) · € vídeo IA | video-ia-para-scroll + scroll-frames (hecho) · ref1, ref5, ref3 (sweet-tape) |
 | Lo mismo con poco peso | MP4 con GOP corto + `currentTime` | ligero en peso · medio en fluidez iOS | scroll-frames, modo vídeo (hecho) |
 | Un plano largo con textos encima (llegar a un sitio, recorrer un producto) | velocidad por tramos (lenta con texto, rápida entre medias, curva sin esquinas), fotogramas intercalados solo en lo lento (`--lentos`), textos en coordenadas del vídeo con tono medido, entran desde máscara y salen solo fundido, final sin `ended` con cierre ≤ 2,5 % y relevo al color siguiente, sonido opcional | ligero-medio | scroll-frames, `receta-video-con-tramos.md` (hecho) |
+| Etiquetas que señalan un detalle del objeto mientras la cámara se mueve | puntos por fotograma en fracciones de la imagen + `capitulos.js` enganchado a `alDibujar`; cambian de lado o se esconden antes que pisar un texto | ligero | scroll-frames, receta-capitulos (hecho) · ref25 |
 | Despiece/ensamblado ("exploded view") | vídeo de explosión invertido | medio | video-ia-para-scroll, trucos (hecho) |
 | Entrar en un objeto o un lugar (fly-through) | plantilla "Through Object"/dolly + frames | medio | video-ia-para-scroll (hecho) · ref2 (portal) |
 | Transición de escena a escena | encadenar vídeos por último frame + fundido; si no hace falta que la cámara viaje, una cortina (ver G) | medio | video-ia-para-scroll (hecho) · ref1, ref15 |

@@ -26,6 +26,7 @@ instalada (ideas de escenas por scroll; ver CREDITOS.md del repositorio).
 |---|---|---|
 | Una secuencia que avanza y retrocede con el scroll (de un vídeo IA o de un render) | Frames WebP en canvas con ventana LRU, o vídeo recodificado con `currentTime` | `scroll-frames` |
 | Un plano largo con textos encima | Tramos de velocidad, fotogramas intercalados en lo lento, textos en coordenadas del vídeo, final sin `ended` con relevo, sonido opcional | `scroll-frames` (`references/receta-video-con-tramos.md`) |
+| Contar un objeto por capítulos, con índice y etiquetas que lo siguen | Escena fija con capítulos de verdad en el HTML, huecos sin texto y puntos por fotograma | `scroll-frames` (`references/receta-capitulos.md`) |
 | Fondo en movimiento o secuencia de scroll que se puede dibujar por código (formas, tipografía, shader, 3D) | Bucle sin corte o secuencia renderizada, sin modelo de IA | `video-desde-html` → `scroll-frames` / `capas-alfa` |
 | Una escena que se queda fija varias pantallas mientras pasa algo (capítulos, HUD, datos que cambian) | Sección fijada con su línea de tiempo | `gsap-skills:gsap-scrolltrigger` + `gsap-skills:gsap-timeline` |
 | Un vídeo de la web para redes o el portfolio (el hero, el momento estrella en vertical) | Composición HTML renderizada fotograma a fotograma | `video-desde-html` (vale también sin el módulo activo, en la entrega) |

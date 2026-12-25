@@ -2,7 +2,7 @@
 name: scroll-frames
 description: "Montar en la web una secuencia que ya existe (frames o vídeo) para que avance con el scroll, estilo Apple: extraer frames, scrubber en canvas o vídeo, rendimiento. «scroll como el de Apple», «que el vídeo avance con el scroll», «image sequence scroll», «scrub video on scroll». NO para generar el vídeo (video-ia-para-scroll) ni si el visitante gira el objeto (escena-3d-gltf)."
 license: MIT
-version: 1.7.0
+version: 1.8.0
 ---
 
 # Scroll-scrubbing: vídeo → frames → scroll
@@ -109,6 +109,16 @@ tiempo al scroll en línea recta. Receta completa, con código probado, en
    rápido, y avisa si alguno no se queda el tiempo de leerlo.
 6. **Sonido opcional:** `scripts/sonido-ambiente.js`, apagado por defecto y con botón (`aria-pressed`).
 
+### 4c. Una secuencia larga contada por capítulos: índice y etiquetas que siguen al objeto
+Con 3-5 cosas que contar del mismo objeto (de fuera a dentro, de una pieza a otra), receta completa en
+[references/receta-capitulos.md](references/receta-capitulos.md), con código probado en `scripts/capitulos.js`:
+1. **Ritmo:** el texto entra, se lee con la imagen casi quieta, sale, y la cámara viaja en un hueco **sin texto**.
+2. **Índice de enlaces de verdad** (`#capitulo`), con fondo macizo y `aria-current`: vale con teclado, con atrás y al abrir la
+   página con el ancla. Cada enlace llega con el texto del capítulo ya entero.
+3. **Etiquetas ancladas a un punto de la imagen:** siguen el detalle fotograma a fotograma, aguantan `cover`, cambian de lado o
+   se esconden antes que pisar un texto.
+4. Sin JS, con menos movimiento o en un móvil tumbado, los capítulos se leen seguidos, cada uno con su foto.
+
 ### 5. Accesibilidad y reservas (obligatorio)
 - `prefers-reduced-motion: reduce` → no se crea el scrubber ni el pin: se queda el póster y el contenido fluye normal.
   En un plano con textos encima (4b), mejor el póster del **final** (`final-*.webp`) con los textos en su sitio: es el
@@ -140,4 +150,5 @@ tiempo al scroll en línea recta. Receta completa, con código probado, en
 - [references/patrones-codigo.md](references/patrones-codigo.md): maqueta, GSAP + Lenis, sin GSAP, modo vídeo, textos sincronizados, HUD de datos ligado al progreso (contador, tiempo, temperatura, estado), React/Next.
 - [references/rendimiento.md](references/rendimiento.md): presupuestos, memoria en iOS, formatos, caché, interpolación de frames, fondo transparente.
 - [references/receta-video-con-tramos.md](references/receta-video-con-tramos.md): un plano de vídeo con textos encima (tramos de velocidad, fotogramas intercalados, final sin `ended`, textos en coordenadas del vídeo, ritmo, sonido).
+- [references/receta-capitulos.md](references/receta-capitulos.md): escena fija por capítulos (ritmo, índice, etiquetas que siguen al objeto, qué no poner).
 - [references/problemas.md](references/problemas.md): síntomas → causa → arreglo.

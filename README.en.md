@@ -1,6 +1,6 @@
 # EFD - Everything Frontend Design
 
-**v1.7.0** · Claude Code skills marketplace · [Leer en castellano](README.md)
+**v1.8.0** · Claude Code skills marketplace · [Leer en castellano](README.md)
 
 EFD is a set of Claude Code skills for building websites and interfaces with a character of their own, not templates.
 It gathers what was learned on real websites into one plugin, organised **by technique**:
@@ -103,7 +103,7 @@ They are invoked as `everything-frontend-design:<skill>`.
 | Image | `recursos-imagen-ia` | Consistent batches: objects with transparent backgrounds, brand icons, textures, backgrounds |
 | Image | `capas-alfa` | Transparent backgrounds in images and video, without Python or a GPU, and text behind the subject |
 | Video | `video-ia-para-scroll` | Ask for the AI clip a website needs (model, prompt, first and last frame) and review it |
-| Video | `scroll-frames` | Frames or video that advance with the scroll. Video mode supports speed segments, text over the video, a clean ending and optional sound |
+| Video | `scroll-frames` | Frames or video that advance with the scroll. Video mode supports speed segments, text over the video, a clean ending and optional sound; long sequences support chapters with an index and labels that follow the object |
 | Video | `seguir-pantalla` | Put real content on a screen that appears in a video |
 | Video | `video-desde-html` | Turn HTML, CSS and JS into video (social posts, loops, transparent layers) |
 | 3D | `escena-3d-gltf` | A 3D model the visitor turns or configures |

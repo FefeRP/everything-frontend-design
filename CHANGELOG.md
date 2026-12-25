@@ -4,6 +4,17 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 
 ## [Sin publicar]
 
+## [1.8.0] - 2026-12-25
+Escenas fijas contadas por capítulos. Sale de estudiar la web de un tostador de café (ref25). Todas las skills pasan a `1.8.0`.
+
+### Añadido
+- `scroll-frames/scripts/capitulos.js`: índice de capítulos con enlaces de verdad y etiquetas ancladas a un punto de la
+  imagen, que siguen al objeto fotograma a fotograma y nunca pisan un texto. Con nombres largos o letra al 200 %, el índice
+  se desliza solo hasta el capítulo activo.
+- `scroll-frames/references/receta-capitulos.md`: ritmo con huecos sin texto, maqueta que funciona sin JS, cómo marcar los
+  puntos y qué no poner (palabras gigantes de contorno, etiquetas fijas, índices minúsculos, pantallas de carga).
+- Tres filas en el catálogo de técnicas y en el módulo de scroll inmersivo.
+
 ## [1.7.0] - 2026-12-18
 Más acabado de empresa seria: espaciado y superficies con valores medibles, y una guía de herramientas externas. Todas
 las skills pasan a `1.7.0`.

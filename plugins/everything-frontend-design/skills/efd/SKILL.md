@@ -2,7 +2,7 @@
 name: efd
 description: "Maestra: dirige una web ENTERA de principio a fin (brief, dirección de estilo, módulos, construcción, revisión por rondas) y reparte el trabajo entre las demás skills. Úsala con «EFD» (EFD - Everything Frontend Design), /efd, «NEW ERA» o «WEB PREMIUM» (nombres anteriores, siguen valiendo), «hazme la web de…», «rediseña esta web», «mejora esta web», «build a website / landing page», «redesign my site». NO para una sola técnica o efecto suelto: carga directamente la skill de esa técnica."
 license: MIT
-version: 1.7.0
+version: 1.8.0
 ---
 
 # EFD (Everything Frontend Design): de un pedido a una web con carácter propio
