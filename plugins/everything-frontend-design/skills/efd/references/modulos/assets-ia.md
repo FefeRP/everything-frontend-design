@@ -37,6 +37,7 @@ etiqueta plana) y dan la sensación de objeto sin three.js.
 | Fotos del producto real en escenas que no existen | Edición por referencia con IA + revisión | `fotos-producto-ia` |
 | Que el visitante "mire dentro" con el cursor (rayos X, térmica) o compare antes/después | Dos imágenes alineadas + máscara | `lente-revelado` |
 | Bebidas o envases cilíndricos con varios sabores: la lata gira al cambiar | Etiqueta plana enrollada en canvas + slider | `envase-giratorio` (+ `parallax-capas` para las frutas) |
+| Toda la gama en la cabecera, y que se pueda girar cada envase para leer el reverso | Fila en diagonal con dos arrastres | `componentes-interactivos` (`gama-diagonal.js`) + `envase-giratorio` |
 | Los ingredientes o piezas de la marca flotando alrededor del producto | Lote de piezas con alfa, revisado junto | `recursos-imagen-ia` + `capas-alfa` + `parallax-capas` |
 | Iconos propios de la marca (servicios, ventajas, pasos) | Lámina única generada, cortada y medida | `recursos-imagen-ia` (iconos) |
 | Textura de papel, tela o metal de fondo; fondo con sitio para el titular | Textura medida para mosaico; fondo pedido con el hueco | `recursos-imagen-ia` |

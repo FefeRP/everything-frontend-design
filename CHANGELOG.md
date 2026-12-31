@@ -4,6 +4,23 @@ Formato: [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). Versiones:
 
 ## [Sin publicar]
 
+## [1.9.0] - 2026-12-31
+Cabecera para una gama corta de productos que se giran con el dedo. Sale de estudiar un tutorial de @dave.parrado (ref26).
+Todas las skills pasan a `1.9.0`.
+
+### Añadido
+- `componentes-interactivos/scripts/gama-diagonal.js`: fila diagonal e infinita de productos. Arrastrar el de delante lo gira
+  hasta el reverso sin mover los demás; arrastrar en otro sitio desliza la fila con inercia. Disco con texto en círculo,
+  paralaje y ladeo con el ratón, botones y teclado para todo, y el scroll vertical siempre es de la página.
+- `nueva-web.mjs --con gama`, y sus filas en el catálogo, la maestra y el módulo de assets.
+
+### Cambiado
+- `envase-giratorio.js` gasta bastante menos: guarda la etiqueta al tamaño al que se ve y dibuja columnas de 2 px físicos en
+  pantallas densas.
+
+### Corregido
+- `envase-giratorio.js` medía mal el lienzo si estaba inclinado o escalado con `transform`.
+
 ## [1.8.0] - 2026-12-25
 Escenas fijas contadas por capítulos. Sale de estudiar la web de un tostador de café (ref25). Todas las skills pasan a `1.8.0`.
 

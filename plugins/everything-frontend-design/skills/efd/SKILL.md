@@ -2,7 +2,7 @@
 name: efd
 description: "Maestra: dirige una web ENTERA de principio a fin (brief, dirección de estilo, módulos, construcción, revisión por rondas) y reparte el trabajo entre las demás skills. Úsala con «EFD» (EFD - Everything Frontend Design), /efd, «NEW ERA» o «WEB PREMIUM» (nombres anteriores, siguen valiendo), «hazme la web de…», «rediseña esta web», «mejora esta web», «build a website / landing page», «redesign my site». NO para una sola técnica o efecto suelto: carga directamente la skill de esa técnica."
 license: MIT
-version: 1.8.0
+version: 1.9.0
 ---
 
 # EFD (Everything Frontend Design): de un pedido a una web con carácter propio
@@ -29,7 +29,7 @@ skill. Si el trabajo es una sola pieza, se carga directamente la skill de su fil
 | Capa | Skill | Se encarga de | No es para |
 |---|---|---|---|
 | Dirección | `efd` | La web entera: brief, estilo, módulos, construir, revisar | Un efecto suelto |
-| Interfaz | `componentes-interactivos` | Construir y **adaptar** componentes a mano: cristal líquido, física de muelles, navs, menús, desplegables, sidebars, carruseles; tarjeta con volteo, carrusel orbital, reseñas 3D | Buscar uno hecho |
+| Interfaz | `componentes-interactivos` | Construir y **adaptar** componentes a mano: cristal líquido, física de muelles, navs, menús, desplegables, sidebars, carruseles; tarjeta con volteo, carrusel orbital, gama en diagonal que se gira con el dedo, reseñas 3D | Buscar uno hecho |
 | Interfaz | `biblioteca-componentes` | Buscar y copiar un componente del catálogo (con licencia y autor) | Transformarlo a fondo (→ `componentes-interactivos`) |
 | Movimiento | `revelados-y-transiciones` | Entradas, cortinas entre secciones, zoom 2D, titulares por líneas, View Transitions | Antes y después |
 | Movimiento | `rastro-cursor` | Imágenes que siguen al ratón | |
@@ -206,6 +206,7 @@ Técnicas de la base (valen para cualquier web, sin activar módulos):
 | Una barra o un indicador que acompaña todo el recorrido (capítulo, progreso, reloj, plano) | Elemento fijo que lee el avance del scroll | plantilla + `gsap-skills:gsap-scrolltrigger` |
 | Fotos que aparecen al mover el ratón | Rastro de imágenes | `rastro-cursor` |
 | Fichas con más datos por detrás (inmuebles, productos, equipo) | Tarjeta con volteo y capas en profundidad | `componentes-interactivos` (`tarjeta-volteo.js`) |
+| Cabecera con una gama corta de productos en diagonal: se desliza, y el de delante se gira para verle el reverso | Fila infinita con un arrastre para girar y otro para deslizar, disco con texto en círculo detrás | `componentes-interactivos` (`gama-diagonal.js`) + `envase-giratorio` si son cilíndricos (`--con gama`) |
 | Destacados que giran alrededor de un centro, o un anillo que gira al bajar | Carrusel en órbita o anillo 3D por CSS | `componentes-interactivos` (`carrusel-orbital.js`) |
 | Prueba social con movimiento (con reseñas reales) | Muro de reseñas en columnas 3D por CSS | `componentes-interactivos` (`resenas-3d.js`) |
 | Una nav, un dock, una sidebar o un panel que parezcan de cristal de verdad (refracción, borde de luz, gota que se mueve) | Cristal líquido por capas (CSS + SVG, o WebGL si es la firma) | `componentes-interactivos` ([cristal-liquido.md](../componentes-interactivos/references/cristal-liquido.md)) |
@@ -250,7 +251,7 @@ node scripts/nueva-web.mjs <carpeta> --modulos <módulos activos> --con <técnic
 cd <carpeta> && npm install [three] [maplibre-gl] && npm i -D playwright-core && npm run dev
 ```
 `--modulos` acepta `3d`, `video-ia`, `scroll`, `assets`, `biblioteca` y `mapa`, y copia los motores típicos de cada
-uno (el resto, con `--con`). Valores de `--con`: base `revelados,rastro,componentes` (o `tarjeta`, `carrusel`, `resenas` por separado) · 3D y WebGL
+uno (el resto, con `--con`). Valores de `--con`: base `revelados,rastro,componentes` (o `tarjeta`, `carrusel`, `gama`, `resenas` por separado) · 3D y WebGL
 `3d` · Vídeo con IA y Scroll inmersivo `frames,video,pantalla` · Assets de IA `alfa,capas,lente,envase` · Lugar y mapa
 `mapa,mapa-imagen`. Copia solo los de los módulos activos; `pantalla`, `lente`, `envase` y `mapa-imagen` van con
 `--con` cuando la técnica se usa. Más opciones: `--fuente`, `--fuente-display`,

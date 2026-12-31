@@ -39,17 +39,22 @@ export function crearEnvaseGiratorio(canvas, {
     return im;
   }
   // La etiqueta, duplicada en horizontal en un canvas aparte: así una columna nunca se sale por la costura.
+  // Se guarda al tamaño al que se va a ver (de frente, una vuelta ocupa 2πr): reducir una etiqueta de imprenta en cada columna sale caro.
   function prepararTira(im) {
-    const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+    const w0 = im.naturalWidth || im.width, h0 = im.naturalHeight || im.height;
+    medir();
+    const rad = w > 1 ? geometria().rad : 0, e = rad ? Math.min(1, (2 * Math.PI * rad * 1.15) / w0) : 1;
+    const iw = Math.max(1, Math.round(w0 * e)), ih = Math.max(1, Math.round(h0 * e));
     const c = document.createElement('canvas');
     c.width = iw * 2; c.height = ih;
     const g = c.getContext('2d');
-    g.drawImage(im, 0, 0); g.drawImage(im, iw, 0);
-    return { c, iw, ih };
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(im, 0, 0, iw, ih); g.drawImage(im, iw, 0, iw, ih);
+    return { c, iw, ih, e, rad };
   }
 
   function medir() {
-    const b = canvas.getBoundingClientRect();
+    const b = canvas.clientWidth ? { width: canvas.clientWidth, height: canvas.clientHeight } : canvas.getBoundingClientRect();   // sin transformaciones: puede ir inclinado o escalado
     dpr = Math.min(dprMax, devicePixelRatio || 1);
     const nw = Math.max(1, Math.round(b.width * dpr)), nh = Math.max(1, Math.round(b.height * dpr));
     if (nw !== canvas.width || nh !== canvas.height) { canvas.width = nw; canvas.height = nh; }
@@ -93,14 +98,15 @@ export function crearEnvaseGiratorio(canvas, {
     const { c, iw, ih } = tira;
     const desfase = (((vueltas % 1) + 1) % 1) * iw;
     const altoCuerpo = yEtiq1 - yEtiq0;
-    for (let px = Math.ceil(cx - rad); px < cx + rad; px++) {
-      const n0 = Math.max(-1, (px - cx) / rad), n1 = Math.min(1, (px + 1 - cx) / rad);
+    const col = dpr >= 1.5 ? 2 : 1;                       // en pantallas densas, columnas de 2 px físicos: la mitad de trabajo y no se nota
+    for (let px = Math.ceil(cx - rad); px < cx + rad; px += col) {
+      const n0 = Math.max(-1, (px - cx) / rad), n1 = Math.min(1, (px + col - cx) / rad);
       const a0 = Math.asin(n0), a1 = Math.asin(n1);
       let u = ((a0 + Math.PI / 2) / (2 * Math.PI)) * iw + desfase;   // media vuelta visible
       u %= iw;
       const du = Math.min(iw, Math.max(0.5, ((a1 - a0) / (2 * Math.PI)) * iw)); // nunca más de una vuelta: no se sale de la tira doble
       const dy = e * Math.sqrt(Math.max(0, 1 - ((n0 + n1) / 2) ** 2));  // la parte de delante queda más baja
-      ctx.drawImage(c, u, 0, du, ih, px, yEtiq0 + dy, 1, altoCuerpo);
+      ctx.drawImage(c, u, 0, du, ih, px, yEtiq0 + dy, Math.min(col, cx + rad - px), altoCuerpo);
     }
 
     // 3) Sombreado cilíndrico y brillo, solo sobre lo pintado (source-atop).
@@ -131,7 +137,11 @@ export function crearEnvaseGiratorio(canvas, {
   }
   const pedir = () => { if (!raf && !destruido) raf = requestAnimationFrame(pintar); };
 
-  const ro = new ResizeObserver(() => { medir(); pedir(); });
+  const ro = new ResizeObserver(() => {
+    medir();
+    if (tira && tira.e < 1 && geometria().rad > tira.rad * 1.1) tira = prepararTira(img);   // ha crecido: se rehace con más detalle
+    pedir();
+  });
   ro.observe(canvas);
 
   // Cada carga lleva su número: si llegan dos seguidas, solo cuenta la última (aunque la primera tarde más en decodificar).

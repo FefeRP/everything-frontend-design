@@ -1,8 +1,8 @@
 ---
 name: componentes-interactivos
-description: "Para hacer a mano una barra de navegación, menú, desplegable, sidebar, panel o carrusel de cristal líquido (liquid glass, glassmorphism con refracción real), o con física de muelle (rebote, gota que se estira, gooey), y para adaptar un componente ya hecho a una marca (paleta, tipo, radios, tiempos, de React a HTML o three.js, combinar dos, quitarle lo genérico). Guías de oficio y motores probados: muelle.js, cristal-lente.js, tarjeta con volteo, carrusel orbital, reseñas 3D y dos originales (nivel de burbuja, marea). «nav de cristal», «liquid glass navbar», «desplegable con rebote», «bouncy dropdown», «spring animation», «adapta este componente». NO para buscar uno hecho (biblioteca-componentes)."
+description: "Para hacer a mano una barra de navegación, menú, desplegable, sidebar, panel o carrusel de cristal líquido (liquid glass, glassmorphism con refracción real), o con física de muelle (rebote, gota que se estira, gooey), y para adaptar un componente ya hecho a una marca (paleta, tipo, radios, tiempos, de React a HTML o three.js, combinar dos, quitarle lo genérico). Guías de oficio y motores probados: muelle.js, cristal-lente.js, tarjeta con volteo, carrusel orbital, gama en diagonal (fila de productos que se giran con el dedo), reseñas 3D y dos originales (nivel de burbuja, marea). «nav de cristal», «liquid glass navbar», «desplegable con rebote», «bouncy dropdown», «spring animation», «adapta este componente», «carrusel de productos que se giran», «drag to rotate product». NO para buscar uno hecho (biblioteca-componentes)."
 license: MIT
-version: 1.8.0
+version: 1.9.0
 ---
 
 # Componentes interactivos
@@ -23,7 +23,7 @@ El oficio de las piezas de interfaz: cómo se **construyen** desde cero a nivel 
 Orden de trabajo: buscar primero en la librería (`biblioteca-componentes`); si hay algo que encaje, se **adapta** con la
 guía; si no, se **construye** con las guías de material y física. Nunca una versión rebajada «inspirada en».
 
-**B. Motores.** Tres piezas que se repiten en webs reales (listados, destacados, prueba social), escritas en JavaScript
+**B. Motores.** Piezas que se repiten en webs reales (listados, destacados, prueba social), escritas en JavaScript
 sin dependencias para que sirvan igual en HTML estático, Vite, Astro o dentro de un componente de React o Vue. Cada motor
 recibe el HTML que ya existe, devuelve `destruir()` y trae resuelto lo que suele quedar a medias: teclado, lectores de
 pantalla, táctil, reduced-motion y pausa fuera de pantalla.
@@ -36,6 +36,7 @@ de diseño instaladas, el pulido de curvas y tiempos se consulta con `animate`, 
 | Una ficha con más datos por detrás | `tarjeta-volteo.js` | Listados (inmuebles, productos, equipo) donde el dorso amplía sin navegar | Si el dorso lleva lo imprescindible para decidir: eso va delante |
 | Destacados que giran alrededor de un centro | `carrusel-orbital.js` (`modo: 'orbita'`) | 5-9 elementos de igual peso, uno protagonista cada vez | Más de 12 elementos o comparación lado a lado: rejilla |
 | Un anillo de tarjetas que gira al bajar | `carrusel-orbital.js` (`modo: 'anillo'` + `desplazar`) | Sección fijada de destacados con foto | Sin fotos buenas: el anillo las enseña grandes y en escorzo |
+| Una gama corta como cabecera: fila en diagonal, el de delante se gira para verle el reverso | `gama-diagonal.js` | 3-10 productos cuyo reverso ayuda a decidir (envases, libros, vinos, cartas de color) | Catálogos largos o productos sin nada que ver por detrás: rejilla |
 | Prueba social con movimiento | `resenas-3d.js` | 5 o más reseñas reales | Menos de 5, o reseñas inventadas: no se usa |
 | Un valor que persigue a otro con física (indicador, gota, arrastre) o una curva de muelle para CSS | `muelle.js` (`crearMuelle`, `muelleLinear`, `MUELLES`) | Todo lo que se interrumpe o hereda velocidad; `linear()` para popovers y hovers con transición | Un fundido o un cambio de color: transición CSS normal |
 | Refracción de lente en una capa de cristal | `cristal-lente.js` (`crearLente`) | Navs, paneles y botones de cristal sobre un fondo con detalle (Chromium; el resto, esmerilado) | Sobre fondo plano o vídeo a pantalla completa: no hay nada que doblar o cuesta demasiado |
@@ -60,7 +61,7 @@ El código de esta skill se monta dentro de un proyecto: no se escribe de memori
    `nueva-web.mjs … --con componentes`).
 3. **Actívalo** con el código de abajo y dale estilo con los tokens del proyecto.
 4. **Comprueba** con teclado (Tab, Enter, espacio, flechas, Escape), en táctil y con reduced-motion, y pasa
-   `verificar-scroll.mjs` de la skill maestra. Los motores están probados en Chrome (42 comprobaciones).
+   `verificar-scroll.mjs` de la skill maestra. Los motores están probados en Chrome (42 comprobaciones; `gama-diagonal.js`, 60 aparte).
 
 ## Tarjeta con volteo
 ```html
@@ -136,6 +137,51 @@ const carrusel = crearCarruselOrbital(document.querySelector('.orbita'), {
   `@media (max-height: 540px)`.
 - Reduced-motion o gama baja con anillo: plantéate no crear el carrusel y dejar una rejilla o una fila con
   `scroll-snap`; es una versión diseñada, no un recorte.
+
+## Gama en diagonal (fila de productos que se giran)
+Cabecera a pantalla completa para una gama corta. El producto de delante va grande y nítido sobre un disco con texto en
+círculo; los demás se alejan en diagonal, más pequeños, inclinados y desenfocados. Dos arrastres que no se pisan: **sobre el
+producto de delante, lo gira** (los demás no se mueven); **en cualquier otro sitio, desliza la fila** con inercia.
+```html
+<section class="gama" aria-label="Colores">
+  <div class="rueda" data-gama-rueda aria-hidden="true"><svg><!-- disco + <textPath> --></svg></div>
+  <ul>
+    <li>
+      <div data-gama-pieza>
+        <canvas data-gama-cuerpo role="img" aria-label="Lata roja"></canvas>   <!-- lo que gira -->
+        <canvas data-gama-lejos></canvas>                                      <!-- copia ya desenfocada -->
+      </div>
+      <div data-gama-texto><h2>Rojo almagre</h2> <p>…</p> <a href="…">Añadir al pedido</a></div>
+    </li> …
+  </ul>
+  <button data-gama-anterior aria-label="Anterior">…</button> <button data-gama-siguiente aria-label="Siguiente">…</button>
+  <button data-gama-reverso>Ver el reverso</button> <p data-gama-estado class="solo-lector" aria-live="polite"></p>
+</section>
+```
+```js
+import { crearGamaDiagonal, copiaLejana } from './lib/gama-diagonal.js';
+import { crearEnvaseGiratorio } from './lib/envase-giratorio.js';
+const envases = [...document.querySelectorAll('[data-gama-cuerpo]')].map((c, i) => crearEnvaseGiratorio(c, { etiqueta: etiquetas[i] }));
+await Promise.all(envases.map((e) => e.listo));
+document.querySelectorAll('[data-gama-lejos]').forEach((c) => copiaLejana(c.previousElementSibling, c));
+const gama = crearGamaDiagonal(document.querySelector('.gama'), { alGirar: (i, vueltas) => envases[i].girar(-vueltas) });
+// gama.ir(2) · siguiente() · anterior() · reverso(true|false) · desplazar(pasos) · indice · total · destruir()
+```
+- **Con qué se dibuja el producto.** Cilíndrico: `envase-giratorio`, con la etiqueta entera (frente y reverso). Plano (libro,
+  disco, carta): dos caras por CSS dentro de `data-gama-cuerpo`, sin `alGirar`. Otra forma: frames de un giro
+  (`scroll-frames`), con `alGirar` eligiendo el fotograma. Un glTF por producto solo si de verdad hace falta.
+- **Medidas por CSS:** el tamaño lo pone `[data-gama-pieza]`; el centro de la fila, `--gama-x` y `--gama-y`. El CSS del carrusel
+  cuelga de `[data-gama-activa]`: sin motor queda una lista normal, que se maqueta como rejilla.
+- **La diagonal deja dos esquinas libres.** Con `pendiente` negativa (sube a la derecha) son arriba a la izquierda, para el
+  titular, y abajo a la derecha, para los datos y los botones. Ningún texto encima de un producto: en móvil tumbado, un velo del
+  color del fondo tapa al vecino antes de que llegue a la columna de datos.
+- **El scroll vertical no se secuestra.** Para que la fila también se mueva al bajar:
+  `addEventListener('scroll', () => gama.desplazar(progreso * 1.5), { passive: true })`. Al parar, encaja sola.
+- **Todo tiene botón.** «Ver el reverso» y las flechas hacen lo mismo que el arrastre; también las flechas del teclado, Inicio,
+  Fin y Escape. Lo que solo está en el reverso (ingredientes, instrucciones) se repite como texto en la página.
+- **El desenfoque no se anima** con `filter`: se cruza con `copiaLejana()`. Llámala otra vez si cambia la etiqueta.
+- Con 2 productos el vecino no se ve en reposo; con uno se gira y las flechas se esconden.
+- Reduced-motion: cambios inmediatos, sin paralaje, ladeo ni entrada.
 
 ## Reseñas en columnas 3D
 ```html

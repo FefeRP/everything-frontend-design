@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Crea una web nueva a partir de la plantilla base y copia los motores de las técnicas elegidas.
-// Uso: node nueva-web.mjs <carpeta-destino> [--con frames,pantalla,video,alfa,capas,fondo,revelados,rastro,3d,mapa,mapa-imagen,lente,envase,componentes,tarjeta,carrusel,resenas]
+// Uso: node nueva-web.mjs <carpeta-destino> [--con frames,pantalla,video,alfa,capas,fondo,revelados,rastro,3d,mapa,mapa-imagen,lente,envase,componentes,tarjeta,carrusel,gama,resenas]
 //        [--modulos 3d,video-ia,scroll,assets,biblioteca,mapa]  (copia los motores típicos de cada módulo activo; se suma a --con)
 //        [--titulo "…"] [--descripcion "…"] [--marca "…"]
 //        [--fondo "#171412"] [--texto "#efe9e1"] [--acento "#c9a46a"] [--fuente "Inter"] [--fuente-display "…"]
@@ -17,7 +17,7 @@ const plantilla = resolve(aqui, '..', 'plantilla');
 const argv = process.argv.slice(2);
 const destino = argv.find((a) => !a.startsWith('--') && !argv[argv.indexOf(a) - 1]?.startsWith('--'));
 const op = (k, def) => { const i = argv.indexOf(`--${k}`); return i !== -1 ? argv[i + 1] : def; };
-if (!destino) { console.error('Uso: node nueva-web.mjs <destino> [--con frames,pantalla,video,alfa,capas,fondo,revelados,rastro,3d,mapa,mapa-imagen,lente,envase,componentes,tarjeta,carrusel,resenas] [--titulo …] [--descripcion …] [--marca …] [--fondo …] [--texto …] [--acento …] [--fuente …] [--fuente-display …]'); process.exit(2); }
+if (!destino) { console.error('Uso: node nueva-web.mjs <destino> [--con frames,pantalla,video,alfa,capas,fondo,revelados,rastro,3d,mapa,mapa-imagen,lente,envase,componentes,tarjeta,carrusel,gama,resenas] [--titulo …] [--descripcion …] [--marca …] [--fondo …] [--texto …] [--acento …] [--fuente …] [--fuente-display …]'); process.exit(2); }
 const dst = resolve(destino);
 const vars = {
   '{{TITULO}}': op('titulo', 'Web nueva'), '{{DESCRIPCION}}': op('descripcion', ''), '{{MARCA}}': op('marca', 'Marca'),
@@ -56,8 +56,9 @@ const motores = {
   rastro: [['rastro-cursor', 'rastro-cursor.js']],
   tarjeta: [['componentes-interactivos', 'tarjeta-volteo.js']],
   carrusel: [['componentes-interactivos', 'carrusel-orbital.js']],
+  gama: [['componentes-interactivos', 'gama-diagonal.js'], ['envase-giratorio', 'envase-giratorio.js']],   // fila de productos que se giran
   resenas: [['componentes-interactivos', 'resenas-3d.js']],
-  componentes: [['componentes-interactivos', 'tarjeta-volteo.js'], ['componentes-interactivos', 'carrusel-orbital.js'], ['componentes-interactivos', 'resenas-3d.js']],
+  componentes: [['componentes-interactivos', 'tarjeta-volteo.js'], ['componentes-interactivos', 'carrusel-orbital.js'], ['componentes-interactivos', 'resenas-3d.js'], ['componentes-interactivos', 'gama-diagonal.js']],
 };
 const extra = { '3d': 'three', mapa: 'maplibre-gl' };   // dependencias que añade cada técnica
 // Módulos de efd (references/modulos/): cada uno trae sus motores típicos. La base no copia nada por defecto.

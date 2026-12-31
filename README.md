@@ -1,6 +1,6 @@
 # EFD - Everything Frontend Design
 
-**v1.8.0** · marketplace de skills para Claude Code · [Read in English](README.en.md)
+**v1.9.0** · marketplace de skills para Claude Code · [Read in English](README.en.md)
 
 EFD es un conjunto de skills para que Claude Code haga webs e interfaces con carácter propio, no de plantilla. Reúne en
 un solo plugin lo aprendido haciendo webs reales, ordenado **por técnica**:
@@ -104,7 +104,7 @@ Se invocan como `everything-frontend-design:<skill>`.
 | Capa | Skill | Para qué |
 |---|---|---|
 | Dirección | `efd` | La maestra: la web entera, del pedido a la entrega |
-| Interfaz | `componentes-interactivos` | Construir y adaptar componentes a mano. Lleva guías de cristal líquido, física de muelles y cómo adaptar un componente a una marca, y motores sin dependencias (muelles, lente de cristal, tarjeta con volteo, carrusel orbital, reseñas 3D, indicador de scroll y selector con líquido) |
+| Interfaz | `componentes-interactivos` | Construir y adaptar componentes a mano. Lleva guías de cristal líquido, física de muelles y cómo adaptar un componente a una marca, y motores sin dependencias (muelles, lente de cristal, tarjeta con volteo, carrusel orbital, gama de productos en diagonal que se giran con el dedo, reseñas 3D, indicador de scroll y selector con líquido) |
 | Interfaz | `biblioteca-componentes` | Buscar un componente ya hecho en tu propio catálogo, con licencia y autor, y adaptarlo |
 | Movimiento | `revelados-y-transiciones` | Imágenes que se descubren, cortinas entre secciones, zoom 2D, titulares por líneas, View Transitions |
 | Movimiento | `rastro-cursor` | Fotos que siguen al ratón |

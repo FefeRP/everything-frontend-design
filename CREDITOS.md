@@ -22,6 +22,11 @@ No viene incluido: cada proyecto lo instala con npm y se rige por su licencia.
 - HyperFrames (Apache-2.0), en `video-desde-html`
 - glTF-Transform (MIT), en `escena-3d-gltf`
 
+## Ideas estudiadas
+- La cabecera de `gama-diagonal.js` (fila en diagonal, girar un producto sin mover los demás) sale del tutorial de
+  @dave.parrado (TikTok, 30-12-2026), que la enseña sobre agrumeafarm.it. El código, la marca de la demo y sus etiquetas son
+  propios: no se ha copiado nada de ninguno de los dos.
+
 ## Datos y servicios que nombran las skills
 Las skills explican cómo usar fuentes externas con su atribución. Por ejemplo, `mapa-zoom-ubicacion` usa:
 - OpenStreetMap (ODbL), servido por OpenFreeMap;

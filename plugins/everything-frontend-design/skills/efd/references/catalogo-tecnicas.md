@@ -27,6 +27,7 @@ skill existe; "idea": fase siguiente, sin skill todavía).
 - ref23: barbería, anillo de fotos alrededor del titular con «Ver en cuadrícula» (captura)
 - ref24: carta de hamburguesas, producto en escenario con foco, reflejo y título de contorno (captura)
 - ref25: tostador de café contado por capítulos, con índice y etiquetas sobre la imagen (vídeo de 7,6 s)
+- ref26: cabecera con una gama de botes en diagonal que se deslizan y se giran (tutorial de 45 s)
 
 Cada sección dice si es de la **base** (vale para cualquier web) o de qué **módulo** es (se usa si el módulo está activo
 en el brief; ver [modulos/README.md](modulos/README.md)).
@@ -138,6 +139,7 @@ es una lata o botella con etiqueta, `envase-giratorio`.
 | Efecto | Cómo | Coste | Skill / ref |
 |---|---|---|---|
 | Slider de producto con elemento compartido | GSAP Flip o View Transitions API (`view-transition-name`) | ligero | revelados-y-transiciones, patrones.md (hecho) · ref4 |
+| Cabecera con gama en diagonal: fila infinita, los lejanos pequeños y desenfocados, disco con texto en círculo que gira detrás, y el de delante se gira con el dedo hasta el reverso | `gama-diagonal.js`: un solo bucle de muelles, gesto según dónde empieza (producto = girar, fondo = deslizar), copias ya desenfocadas cruzadas por opacidad; el producto lo dibuja `envase-giratorio` o dos caras por CSS | ligero | componentes-interactivos (hecho) · ref26 |
 | Slider de sabores: la lata gira y cambian a la vez fondo, título gigante detrás, frutas y texto | `envase-giratorio` + variables CSS + título en máscara + frutas con alfa y parallax; cambio de etiqueta a mitad de giro | ligero | envase-giratorio, patrones (hecho) + capas-alfa · ref10, ref4 |
 | Cambio de color de fondo por sección o variante | ScrollTrigger `onEnter` o el slider → variables CSS | ligero | envase-giratorio, patrones (hecho) · ref4, ref10 |
 | Cortina que cambia de escena sin corte visible | un panel entra, cubre y sale; el contenido cambia en `alCubrir` | ligero | revelados-y-transiciones, `crearCortina` (hecho) · ref16 |

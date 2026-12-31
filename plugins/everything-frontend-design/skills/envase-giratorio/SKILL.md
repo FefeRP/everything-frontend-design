@@ -2,7 +2,7 @@
 name: envase-giratorio
 description: Lata o botella cilíndrica que gira sin 3D (etiqueta plana enrollada en canvas), con slider de sabores. «lata que gira», «botella que rota con la etiqueta», «flavour slider». NO para objetos que no son cilíndricos o giran en varios ejes (escena-3d-gltf).
 license: MIT
-version: 1.8.0
+version: 1.9.0
 ---
 
 # Envase que gira (sin 3D)
@@ -48,6 +48,7 @@ El código de esta skill se monta dentro de un proyecto: no se escribe de memori
 3. **Con qué gira:**
    - Scroll: `onUpdate: st => lata.girar(st.progress * 0.5)`.
    - Arrastre: `dx / ancho` → vueltas.
+   - Varios envases en fila, y el de delante se gira con el dedo hasta el reverso: `gama-diagonal.js` (`componentes-interactivos`).
    - Slider: tween de +1 vuelta y `cambiarEtiqueta()` a mitad. Patrón completo en [references/patrones-codigo.md](references/patrones-codigo.md).
 4. **Alrededor** (lo que hace "premium" el slider de ref10):
    - Fondo con variables CSS por variante.
@@ -67,6 +68,7 @@ El código de esta skill se monta dentro de un proyecto: no se escribe de memori
 ## Checklist de rendimiento
 - [ ] Etiquetas WebP de ~1200-2000 px de ancho (50-200 KB). Un SVG también sirve si es sencillo.
 - [ ] El motor pinta solo cuando cambia el giro o el tamaño. El coste es una `drawImage` por columna, ~300-800 por fotograma: va sobrado en móvil.
+- [ ] La etiqueta se reduce una vez al tamaño al que se ve y, en pantallas 1,5x o más, las columnas son de 2 px físicos: con la CPU a la cuarta parte, 60 fps.
 - [ ] `dprMax` 2. En pantallas 3x no se nota y ahorra.
 
 ## Referencias
